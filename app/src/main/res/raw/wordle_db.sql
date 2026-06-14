@@ -3,6 +3,7 @@ CREATE TABLE IF NOT EXISTS "words" (
 	"word"	TEXT,
 	PRIMARY KEY("id" AUTOINCREMENT)
 );
+
 CREATE TABLE IF NOT EXISTS "stats" (
 	"id"	INTEGER,
 	"games"	INTEGER,
@@ -11,6 +12,15 @@ CREATE TABLE IF NOT EXISTS "stats" (
 	"max_streak"	INTEGER,
 	PRIMARY KEY("id" AUTOINCREMENT)
 );
+
+CREATE TABLE IF NOT EXISTS "game_state" (
+    "id" INTEGER PRIMARY KEY,
+    "target_word" TEXT,
+    "attempts" TEXT,
+    "active_line" INTEGER,
+    "finished" INTEGER
+);
+
 INSERT INTO "words" ("id","word") VALUES
 (1, 'aback'),
 (2, 'abase'),
@@ -2321,4 +2331,8 @@ INSERT INTO "words" ("id","word") VALUES
 (2307, 'zebra'),
 (2308, 'zesty'),
 (2309, 'zonal');
+
 INSERT INTO "stats" ("id","games","wins","streak","max_streak") VALUES (1,0,0,0,0);
+
+INSERT INTO "game_state"("id", "target_word", "attempts", "active_line", "finished")
+VALUES (1, '', '', 0, 0);

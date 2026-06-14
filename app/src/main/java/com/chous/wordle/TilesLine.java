@@ -71,9 +71,9 @@ public class TilesLine {
      * Applies the current attempt by creating a Word object and checking it against the target word.<br>
      * See also {@link com.chous.wordle.Word#checkAttempt(Word word)}
      */
-    public void applyAttempt() {
+    public void applyAttempt(Word targetWord) {
         attempt = new Word(constructAttempt());
-        attempt.checkAttempt(DBHandler.getInstance().getWord());
+        attempt.checkAttempt(targetWord);
     }
 
     /**

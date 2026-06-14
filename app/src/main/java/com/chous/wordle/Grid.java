@@ -64,8 +64,8 @@ public class Grid {
     /**
      * Applies the current attempt on the active line in the grid.
      */
-    public void apply() {
-        tilesLines[activeLineIndex].applyAttempt();
+    public void apply(Word targetWord) {
+        tilesLines[activeLineIndex].applyAttempt(targetWord);
     }
 
     /**
@@ -91,6 +91,17 @@ public class Grid {
      */
     public int getActiveLineIndex() {
         return activeLineIndex;
+    }
+
+    /**
+     * Sets the index of the active line.
+     *
+     * @param activeLineIndex index of the line to activate
+     */
+    public void setActiveLineIndex(int activeLineIndex) {
+        if (activeLineIndex >= 0 && activeLineIndex < Game.AMOUNT_OF_ATTEMPTS) {
+            this.activeLineIndex = activeLineIndex;
+        }
     }
 
     /**

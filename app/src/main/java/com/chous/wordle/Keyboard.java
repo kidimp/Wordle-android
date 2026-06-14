@@ -74,7 +74,6 @@ public class Keyboard {
      */
     public void recolorButtons(Grid grid) {
         recolorAttemptButtons(grid);
-        recolorWordButtons();
     }
 
     /**
@@ -84,20 +83,13 @@ public class Keyboard {
      */
     public void recolorAttemptButtons(Grid grid) {
         TilesLine[] tilesLines = grid.getTilesLines();
-        TilesLine currentTilesLine = tilesLines[grid.getActiveLineIndex()];
-        Word attempt = currentTilesLine.getAttempt();
-
-        for (Letter letter : attempt.getLetters()) {
-            recolor(letter);
-        }
-    }
-
-    /**
-     * Recolors the letter buttons based on the correctness of the letters in the target word.
-     */
-    public void recolorWordButtons() {
-        for (Letter letter : DBHandler.getInstance().getWord().getLetters()) {
-            recolor(letter);
+        for (TilesLine line : tilesLines) {
+            Word attempt = line.getAttempt();
+            if (attempt != null) {
+                for (Letter letter : attempt.getLetters()) {
+                    recolor(letter);
+                }
+            }
         }
     }
 

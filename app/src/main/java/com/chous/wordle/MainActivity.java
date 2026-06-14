@@ -15,6 +15,7 @@ import android.widget.ImageButton;
 public class MainActivity extends AppCompatActivity {
     private Game game;
     public Keyboard keyboard;
+    public DBHandler dbHandler;
 
     /**
      * Called when the activity is first created. Initializes the game, keyboard, and views.
@@ -27,12 +28,25 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        dbHandler = DBHandler.getInstance();
+
         game = new Game(this);
+
         keyboard = new Keyboard(findViewById(R.id.linearLayoutButtons));
         keyboard.setup(game);
+
         setupViews();
 
-        game.create();
+        SavedGame saved = dbHandler.loadGameState();
+
+        if (saved != null
+                && !saved.finished
+                && !saved.targetWord.isEmpty()) {
+
+            game.restore(saved);
+        } else {
+            game.create();
+        }
     }
 
     /**
