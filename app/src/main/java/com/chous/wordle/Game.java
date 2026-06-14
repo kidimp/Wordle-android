@@ -56,7 +56,7 @@ public class Game {
             return;
         }
 
-        grid.apply();
+        grid.apply(word);
 
         recolorViews();
 
@@ -71,6 +71,8 @@ public class Game {
         }
 
         grid.nextLine();
+
+        saveState();
     }
 
     /**
@@ -106,6 +108,8 @@ public class Game {
 
         Message.win(grid.getActiveLineIndex());
         showStat();
+
+        saveState();
     }
 
     /**
@@ -120,6 +124,8 @@ public class Game {
 
         Message.lose(word.getText());
         showStat();
+
+        saveState();
     }
 
     /**
@@ -148,5 +154,54 @@ public class Game {
     private void recolorViews() {
         grid.recolor();
         activity.keyboard.recolorButtons(grid);
+    }
+
+    /**
+     * Saves the current game state to persistent storage.
+     */
+    private void saveState() {
+
+        StringBuilder attempts = new StringBuilder();
+
+        for (TilesLine line : grid.getTilesLines()) {
+
+            attempts.append(line.constructAttempt());
+
+            attempts.append(";");
+        }
+
+        dbHandler.saveGameState(
+                word.getText(),
+                attempts.toString(),
+                grid.getActiveLineIndex(),
+                dbHandler.getIsGameFinished()
+        );
+    }
+
+    public void restore(SavedGame saved) {
+
+        word = new Word(saved.targetWord);
+
+        grid.clean();
+
+        String[] attempts = saved.attempts.split(";");
+
+        for (int i = 0; i < attempts.length; i++) {
+
+            if (!attempts[i].isEmpty()) {
+
+                TilesLine line = grid.getTilesLines()[i];
+
+                for (char c : attempts[i].toCharArray()) {
+                    line.add(String.valueOf(c));
+                }
+
+                line.applyAttempt(word);
+            }
+        }
+
+        grid.setActiveLineIndex(saved.activeLine);
+
+        recolorViews();
     }
 }

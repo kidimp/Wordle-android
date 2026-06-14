@@ -1,5 +1,6 @@
 package com.chous.wordle;
 
+import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.SQLException;
@@ -421,6 +422,48 @@ public class DBHandler extends SQLiteOpenHelper {
             String query = "UPDATE " + STATS + " SET " + MAX_STREAK + " = " + streak + " WHERE id=1";
             db.execSQL(query);
         }
+    }
+
+    public void saveGameState(String targetWord,
+                              String attempts,
+                              int activeLine,
+                              boolean finished) {
+
+        ContentValues values = new ContentValues();
+
+        values.put("target_word", targetWord);
+        values.put("attempts", attempts);
+        values.put("active_line", activeLine);
+        values.put("finished", finished ? 1 : 0);
+
+        db.update("game_state",
+                values,
+                "id=?",
+                new String[]{"1"});
+    }
+
+    public SavedGame loadGameState() {
+
+        Cursor cursor = db.rawQuery(
+                "SELECT target_word, attempts, active_line, finished " +
+                        "FROM game_state WHERE id=1",
+                null);
+
+        SavedGame state = null;
+
+        if (cursor.moveToFirst()) {
+
+            state = new SavedGame();
+
+            state.targetWord = cursor.getString(0);
+            state.attempts = cursor.getString(1);
+            state.activeLine = cursor.getInt(2);
+            state.finished = cursor.getInt(3) == 1;
+        }
+
+        cursor.close();
+
+        return state;
     }
 }
 
